@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Love Consultoria</title>
+
+    <style>
+        :root {
+            --verde: #00a86b;
+            --vermelho: #d62828;
+            --fundo: #ffffff;
+            --texto: #222;
+            --card: #f5f5f5;
+        }
+
+        body.dark {
+            --fundo: #121212;
+            --texto: #ffffff;
+            --card: #1e1e1e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, sans-serif;
+        }
+
+        body {
+            background: var(--fundo);
+            color: var(--texto);
+            transition: .3s;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, .85);
+            backdrop-filter: blur(8px);
+        }
+
+        .menu {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--vermelho);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .theme-btn {
+            background: var(--verde);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .hero {
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, .65),
+                    rgba(0, 0, 0, .65)),
+                url('img/banner1.jpg');
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--verde);
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--verde);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        section {
+            padding: 90px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--verde);
+            font-size: 40px;
+        }
+
+        .sobre {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .sobre img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid var(--verde);
+        }
+
+        .card h3 {
+            color: var(--verde);
+            margin-bottom: 10px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+            gap: 20px;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.03);
+        }
+
+        .contato {
+            text-align: center;
+        }
+
+        .contato p {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        footer {
+            background: #000;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            text-decoration: none;
+            color: white;
+            font-size: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .sobre {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="menu">
+
+        <div class="logo">
+            SAFETY <span>LOVE</span>
+        </div>
+
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            🌙 Tema
+        </button>
+
+    </div>
+</header>
+
+<section id="hero" class="hero">
+
+    <div class="hero-content">
+
+        <h1>Segurança é <span>Investimento</span></h1>
+
+        <p>
+            Soluções completas em Segurança e Saúde do Trabalho
+            para proteger sua empresa e seus colaboradores.
+        </p>
+
+        <a href="#contato" class="btn">
+            Solicitar Orçamento
+        </a>
+
+    </div>
+
+</section>
+
+<section id="sobre">
+
+    <div class="container">
+
+        <h2 class="titulo">Quem Somos</h2>
+
+        <div class="sobre">
+
+            <img src="img/img10.jpeg">
+
+            <div>
+
+                <p>
+                    A Safety Love Consultoria atua na área de
+                    Segurança e Saúde do Trabalho oferecendo
+                    soluções completas para empresas de todos os portes.
+                </p>
+
+                <br>
+
+                <p>
+                    Nossa equipe é especializada em auditorias,
+                    treinamentos, eSocial SST, elaboração de PGR,
+                    PCMSO, LTCAT, NR-01 e muito mais.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="servicos">
+
+    <div class="container">
+
+        <h2 class="titulo">Nossos Serviços</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>PGR</h3>
+                <p>Programa de Gerenciamento de Riscos.</p>
+            </div>
+
+            <div class="card">
+                <h3>PCMSO</h3>
+                <p>Programa de Controle Médico Ocupacional.</p>
+            </div>
+
+            <div class="card">
+                <h3>LTCAT</h3>
+                <p>Laudos Técnicos e avaliações.</p>
+            </div>
+
+            <div class="card">
+                <h3>eSocial SST</h3>
+                <p>Gestão e envio de eventos.</p>
+            </div>
+
+            <div class="card">
+                <h3>Treinamentos</h3>
+                <p>Capacitação conforme as NRs.</p>
+            </div>
+
+            <div class="card">
+                <h3>Auditorias</h3>
+                <p>Inspeções e conformidade legal.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="galeria">
+
+    <div class="container">
+
+        <h2 class="titulo">Galeria</h2>
+
+        <div class="galeria">
+
+            <img src="img/img1.jpeg">
+            <img src="img/img2.jpeg">
+            <img src="img/img3.jpeg">
+            <img src="img/img4.jpeg">
+            <img src="img/img5.jpeg">
+            <img src="img/img6.jpeg">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contato">
+
+    <div class="container contato">
+
+        <h2 class="titulo">Contato</h2>
+
+        <p><strong>Responsável Técnico:</strong> Carlos Rotersan</p>
+
+        <p><strong>Email:</strong> safetyloveconsultoria@hotmail.com</p>
+
+        <p><strong>Telefone:</strong> (71) 98154-6439</p>
+
+        <p><strong>Telefone:</strong> (71) 99349-6320</p>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Safety Love Consultoria em Segurança do Trabalho
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/5571981546439"
+target="_blank">
+☎
+</a>
+
+<script>
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        localStorage.setItem("theme","dark");
+    } else {
+        localStorage.setItem("theme","light");
+    }
+}
+
+if(localStorage.getItem("theme")=="dark"){
+    document.body.classList.add("dark");
+}
+
+</script>
+
+</body>
+</html>
